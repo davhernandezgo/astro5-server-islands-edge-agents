@@ -1,0 +1,457 @@
+---
+// Astro 5 Main Dashboard with Server Islands
+import FleetOverviewIsland from '../components/islands/FleetOverviewIsland.astro';
+import ThreatSentinelIsland from '../components/islands/ThreatSentinelIsland.astro';
+import ModelRouterIsland from '../components/islands/ModelRouterIsland.astro';
+import EdgeTelemetryIsland from '../components/islands/EdgeTelemetryIsland.astro';
+
+import FleetOverviewSkeleton from '../components/fallbacks/FleetOverviewSkeleton.astro';
+import ThreatSentinelSkeleton from '../components/fallbacks/ThreatSentinelSkeleton.astro';
+import ModelRouterSkeleton from '../components/fallbacks/ModelRouterSkeleton.astro';
+import EdgeTelemetrySkeleton from '../components/fallbacks/EdgeTelemetrySkeleton.astro';
+
+import LiveStreamConsole from '../components/client/LiveStreamConsole.astro';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Astro 5 Server Islands - Real-Time Edge Agent Hub</title>
+    <meta
+      name="description"
+      content="Real-Time Edge Agent Operations Dashboard powered by Astro 5 Server Islands, SSE streaming, and Clean Architecture."
+    />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600;700&family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="layout-container">
+      <!-- Global Navigation & Shell -->
+      <header class="app-header">
+        <div class="header-main">
+          <div class="logo-group">
+            <span class="logo-icon">⚡</span>
+            <div>
+              <h1 class="app-title">Astro 5 Server Islands · Edge Agent Hub</h1>
+              <p class="app-tagline">
+                Independent Component Deferral · 0ms Initial TTFB · Autonomous Multi-Agent Mesh
+              </p>
+            </div>
+          </div>
+
+          <div class="header-meta">
+            <span class="pill-badge tech">
+              <span class="dot green"></span> Astro v5.4+ Server Islands
+            </span>
+            <span class="pill-badge edge">
+              <span class="dot cyan"></span> Edge Workers Ready
+            </span>
+            <a
+              href="https://github.com/davhernandezgo/astro5-server-islands-edge-agents"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="github-link"
+            >
+              ⭐ GitHub Repo
+            </a>
+          </div>
+        </div>
+
+        <div class="tech-bar">
+          <span class="tech-item"><strong>Directive:</strong> <code>server:defer</code></span>
+          <span class="tech-item"><strong>Architecture:</strong> Clean Hexagonal</span>
+          <span class="tech-item"><strong>Streaming:</strong> Server-Sent Events (SSE)</span>
+          <span class="tech-item"><strong>Author:</strong> David Hernandez (@davhernandezgo)</span>
+          <span class="tech-item"><strong>License:</strong> MIT (2026)</span>
+        </div>
+      </header>
+
+      <!-- Main Grid with Astro 5 Server Islands (Independently Deferred) -->
+      <main class="dashboard-content">
+        <section class="section-intro">
+          <h2 class="section-title">Deferred Component Islands</h2>
+          <p class="section-desc">
+            The shell above is prerendered and served with instantaneous TTFB. The 4 cards below are
+            <strong>Astro 5 Server Islands</strong> rendered independently on-demand at the edge. Skeletons
+            display instantly without blocking the document load.
+          </p>
+        </section>
+
+        <div class="islands-grid">
+          <!-- Island 1: Fleet Overview -->
+          <FleetOverviewIsland server:defer>
+            <FleetOverviewSkeleton slot="fallback" />
+          </FleetOverviewIsland>
+
+          <!-- Island 2: Threat & Security Sentinel -->
+          <ThreatSentinelIsland server:defer>
+            <ThreatSentinelSkeleton slot="fallback" />
+          </ThreatSentinelIsland>
+
+          <!-- Island 3: Dynamic Model Router -->
+          <ModelRouterIsland server:defer>
+            <ModelRouterSkeleton slot="fallback" />
+          </ModelRouterIsland>
+
+          <!-- Island 4: Edge Node Telemetry -->
+          <EdgeTelemetryIsland server:defer>
+            <EdgeTelemetrySkeleton slot="fallback" />
+          </EdgeTelemetryIsland>
+        </div>
+
+        <!-- Interactive Live Console -->
+        <section class="console-section">
+          <LiveStreamConsole />
+        </section>
+
+        <!-- Architectural Highlights Section -->
+        <section class="deep-dive-card">
+          <h3 class="dive-title">💡 Why Astro 5 Server Islands for AI Agent Workloads?</h3>
+          <div class="dive-grid">
+            <div class="dive-col">
+              <h4>1. Zero Slowest-Component Penalty</h4>
+              <p>
+                In monolithic SSR, if a security agent or cloud routing calculation takes 400ms, the entire page
+                hangs. With <code>server:defer</code>, static markup is cached at CDN edge nodes, while each
+                island streams in parallel without delaying TTFB.
+              </p>
+            </div>
+            <div class="dive-col">
+              <h4>2. Zero Client JS Hydration Bloat</h4>
+              <p>
+                Unlike React Server Components (RSC) that require bundling the React runtime and streaming
+                deserializers to the browser, Astro Server Islands swap pure server-rendered HTML into the DOM via
+                a tiny inline script (~300 bytes).
+              </p>
+            </div>
+            <div class="dive-col">
+              <h4>3. Edge-Native Compute & SSE Synergy</h4>
+              <p>
+                Server Islands seamlessly pair with Cloudflare Workers / Node Edge runtimes and HTTP
+                <code>ReadableStream</code> for real-time Server-Sent Events, creating an ultra-responsive agent
+                command dashboard.
+              </p>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- Global Footer -->
+      <footer class="app-footer">
+        <div class="footer-inner">
+          <div class="footer-left">
+            <p class="footer-copy">
+              Designed & Engineered with ❤️ by <strong>David E. Hernandez G</strong> (@davhernandezgo)
+            </p>
+            <p class="footer-sub">
+              Part of the <em>Weekly Deep Tech & AI Lab</em> · High-Performance Full-Stack & Systems Engineering
+            </p>
+          </div>
+          <div class="footer-links">
+            <a href="https://github.com/davhernandezgo" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://linkedin.com/in/davhernandezgo" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a href="mailto:davhernandezgo@gmail.com">Contact</a>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    --bg-page: #030712;
+    --bg-card: rgba(15, 23, 42, 0.75);
+    --border-color: rgba(148, 163, 184, 0.15);
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-mono: 'Fira Code', monospace;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    line-height: 1.5;
+    background-image: 
+      radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.08) 0%, transparent 40%),
+      radial-gradient(circle at 85% 85%, rgba(168, 85, 247, 0.08) 0%, transparent 40%);
+    min-height: 100vh;
+  }
+
+  code {
+    font-family: var(--font-mono);
+    background: rgba(30, 41, 59, 0.8);
+    padding: 0.15rem 0.4rem;
+    border-radius: 4px;
+    font-size: 0.85em;
+    color: #38bdf8;
+  }
+</style>
+
+<style>
+  .layout-container {
+    max-width: 1380px;
+    margin: 0 auto;
+    padding: 1.5rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .app-header {
+    background: rgba(15, 23, 42, 0.85);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    padding: 1.25rem 1.5rem;
+    backdrop-filter: blur(14px);
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.5);
+  }
+
+  .header-main {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .logo-group {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+  }
+
+  .logo-icon {
+    font-size: 2rem;
+    background: rgba(56, 189, 248, 0.15);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    border-radius: 10px;
+    padding: 0.35rem 0.55rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .app-title {
+    margin: 0;
+    font-size: 1.45rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    background: linear-gradient(135deg, #ffffff 0%, #cbd5e1 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .app-tagline {
+    margin: 0.2rem 0 0 0;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+  }
+
+  .header-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+  }
+
+  .pill-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.3rem 0.65rem;
+    border-radius: 9999px;
+  }
+
+  .pill-badge.tech {
+    background: rgba(34, 197, 94, 0.1);
+    color: #4ade80;
+    border: 1px solid rgba(34, 197, 94, 0.25);
+  }
+
+  .pill-badge.edge {
+    background: rgba(56, 189, 248, 0.1);
+    color: #38bdf8;
+    border: 1px solid rgba(56, 189, 248, 0.25);
+  }
+
+  .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+  }
+
+  .dot.green { background: #22c55e; }
+  .dot.cyan { background: #22d3ee; }
+
+  .github-link {
+    background: rgba(30, 41, 59, 0.8);
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    color: #f8fafc;
+    text-decoration: none;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.35rem 0.75rem;
+    border-radius: 8px;
+    transition: all 0.2s;
+  }
+
+  .github-link:hover {
+    background: rgba(56, 189, 248, 0.15);
+    border-color: #38bdf8;
+    color: #38bdf8;
+  }
+
+  .tech-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid rgba(148, 163, 184, 0.1);
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+  }
+
+  .dashboard-content {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .section-intro {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .section-title {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #f1f5f9;
+  }
+
+  .section-desc {
+    margin: 0;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    max-width: 900px;
+  }
+
+  .islands-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
+  }
+
+  @media (max-width: 960px) {
+    .islands-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .deep-dive-card {
+    background: rgba(15, 23, 42, 0.7);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .dive-title {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #f8fafc;
+  }
+
+  .dive-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+  }
+
+  @media (max-width: 800px) {
+    .dive-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .dive-col h4 {
+    margin: 0 0 0.35rem 0;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #38bdf8;
+  }
+
+  .dive-col p {
+    margin: 0;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    line-height: 1.5;
+  }
+
+  .app-footer {
+    border-top: 1px solid var(--border-color);
+    padding: 1.5rem 0 0.5rem 0;
+  }
+
+  .footer-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .footer-copy {
+    margin: 0;
+    font-size: 0.85rem;
+    color: #cbd5e1;
+  }
+
+  .footer-sub {
+    margin: 0.2rem 0 0 0;
+    font-size: 0.75rem;
+    color: #64748b;
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 1rem;
+  }
+
+  .footer-links a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 0.8rem;
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover {
+    color: #38bdf8;
+  }
+</style>

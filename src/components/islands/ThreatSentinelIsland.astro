@@ -1,0 +1,243 @@
+---
+import { container } from '../../infrastructure/container.js';
+
+// Server Island executed on-demand at the edge independently
+const view = await container.evaluateSecurityThreatUseCase.getView(5);
+---
+
+<div class="island-card border-red">
+  <div class="card-header">
+    <div class="title-group">
+      <span class="badge red">🛡️ Edge Security Island</span>
+      <h3 class="card-title">Threat & Invariant Sentinel</h3>
+    </div>
+    <span class="status-indicator shield">
+      <span class="pulse-dot-red"></span> Ingress Guard
+    </span>
+  </div>
+
+  <div class="metrics-grid">
+    <div class="metric-box">
+      <span class="metric-label">Blocked Threats</span>
+      <span class="metric-value text-red">{view.blockedThreatsTotal}</span>
+    </div>
+    <div class="metric-box">
+      <span class="metric-label">Critical Alerts</span>
+      <span class="metric-value text-orange">{view.criticalAlertCount}</span>
+    </div>
+    <div class="metric-box">
+      <span class="metric-label">Avg Token Entropy</span>
+      <span class="metric-value text-yellow">{view.averageTokenEntropy} H(X)</span>
+    </div>
+  </div>
+
+  <div class="threat-list">
+    <h4 class="subhead">Live Edge Ingress Vectors</h4>
+    <div class="threat-items">
+      {view.activeThreatVectors.map((threat) => (
+        <div class={`threat-row ${threat.actionTaken.toLowerCase()}`}>
+          <div class="threat-info">
+            <div class="threat-top">
+              <span class="category-name">{threat.category.replace(/_/g, ' ')}</span>
+              <span class={`risk-badge ${threat.riskLevel.toLowerCase()}`}>{threat.riskLevel}</span>
+            </div>
+            <div class="threat-meta">
+              <span>Entropy: {threat.tokenEntropy}</span>
+              <span>Conf: {Math.round(threat.confidenceScore * 100)}%</span>
+              <span class="mono-hash">{threat.sourceIpHash.substring(0, 10)}...</span>
+            </div>
+          </div>
+          <span class={`action-badge ${threat.actionTaken.toLowerCase()}`}>
+            {threat.actionTaken}
+          </span>
+        </div>
+      ))}
+    </div>
+  </div>
+</div>
+
+<style>
+  .island-card {
+    background: rgba(15, 23, 42, 0.75);
+    border-radius: 12px;
+    padding: 1.5rem;
+    backdrop-filter: blur(12px);
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .border-red {
+    border: 1px solid rgba(239, 68, 68, 0.35);
+    box-shadow: 0 4px 20px -2px rgba(239, 68, 68, 0.08);
+  }
+
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+
+  .title-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .badge {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 0.2rem 0.5rem;
+    border-radius: 9999px;
+    width: fit-content;
+  }
+
+  .badge.red {
+    background: rgba(239, 68, 68, 0.15);
+    color: #f87171;
+    border: 1px solid rgba(239, 68, 68, 0.3);
+  }
+
+  .card-title {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #f8fafc;
+  }
+
+  .status-indicator.shield {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #f87171;
+    background: rgba(239, 68, 68, 0.1);
+    padding: 0.25rem 0.6rem;
+    border-radius: 9999px;
+    border: 1px solid rgba(239, 68, 68, 0.3);
+  }
+
+  .pulse-dot-red {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #ef4444;
+    box-shadow: 0 0 8px #ef4444;
+    animation: pulse 1.8s infinite;
+  }
+
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.75rem;
+  }
+
+  .metric-box {
+    background: rgba(30, 41, 59, 0.6);
+    border: 1px solid rgba(148, 163, 184, 0.15);
+    border-radius: 8px;
+    padding: 0.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .metric-label {
+    font-size: 0.7rem;
+    color: #94a3b8;
+    font-weight: 500;
+  }
+
+  .metric-value {
+    font-size: 1.35rem;
+    font-weight: 800;
+    font-family: monospace;
+  }
+
+  .text-red { color: #f87171; }
+  .text-orange { color: #fb923c; }
+  .text-yellow { color: #facc15; }
+
+  .subhead {
+    margin: 0 0 0.5rem 0;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #cbd5e1;
+  }
+
+  .threat-items {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .threat-row {
+    background: rgba(30, 41, 59, 0.4);
+    border: 1px solid rgba(148, 163, 184, 0.1);
+    border-radius: 6px;
+    padding: 0.6rem 0.75rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .threat-row.block { border-left: 3px solid #ef4444; }
+  .threat-row.quarantine { border-left: 3px solid #f97316; }
+  .threat-row.allow { border-left: 3px solid #22c55e; }
+
+  .threat-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .threat-top {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .category-name {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #f1f5f9;
+  }
+
+  .risk-badge {
+    font-size: 0.65rem;
+    font-weight: 700;
+    padding: 0.1rem 0.4rem;
+    border-radius: 4px;
+    text-transform: uppercase;
+  }
+
+  .risk-badge.critical { background: rgba(239, 68, 68, 0.2); color: #f87171; }
+  .risk-badge.high { background: rgba(249, 115, 22, 0.2); color: #fb923c; }
+  .risk-badge.medium { background: rgba(234, 179, 8, 0.2); color: #facc15; }
+  .risk-badge.low { background: rgba(34, 197, 94, 0.2); color: #4ade80; }
+
+  .threat-meta {
+    display: flex;
+    gap: 0.75rem;
+    font-size: 0.7rem;
+    color: #94a3b8;
+    font-family: monospace;
+  }
+
+  .action-badge {
+    font-size: 0.7rem;
+    font-weight: 800;
+    padding: 0.25rem 0.6rem;
+    border-radius: 4px;
+    font-family: monospace;
+  }
+
+  .action-badge.block { background: rgba(239, 68, 68, 0.2); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.4); }
+  .action-badge.quarantine { background: rgba(249, 115, 22, 0.2); color: #fb923c; border: 1px solid rgba(249, 115, 22, 0.4); }
+  .action-badge.allow { background: rgba(34, 197, 94, 0.2); color: #4ade80; border: 1px solid rgba(34, 197, 94, 0.4); }
+</style>
