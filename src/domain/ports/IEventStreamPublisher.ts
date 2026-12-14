@@ -10,5 +10,7 @@ export interface AgentEventMessage {
 export interface IEventStreamPublisher {
   publish(event: Omit<AgentEventMessage, 'id' | 'timestamp'>): AgentEventMessage;
   subscribe(listener: (event: AgentEventMessage) => void): () => void;
+  subscribeWithReplay(listener: (event: AgentEventMessage) => void, replayLimit?: number): () => void;
   getRecentEvents(limit?: number): AgentEventMessage[];
+  getSubscriberCount(): number;
 }

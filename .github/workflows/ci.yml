@@ -2,12 +2,21 @@ name: CI Pipeline
 
 on:
   push:
-    branches: [main]
+    branches: [ main ]
   pull_request:
-    branches: [main]
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   build-and-test:
+    name: Typecheck, Vitest & Astro 5 Build
     runs-on: ubuntu-latest
 
     steps:
@@ -17,7 +26,7 @@ jobs:
       - name: Setup Node.js 20.x
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: '20'
           cache: 'npm'
 
       - name: Install Dependencies
@@ -27,7 +36,7 @@ jobs:
         run: npm run typecheck
 
       - name: Execute Vitest Automated Test Suite
-        run: npm test
+        run: npm test -- --reporter=verbose
 
       - name: Compile Astro 5 Production Build
         run: npm run build

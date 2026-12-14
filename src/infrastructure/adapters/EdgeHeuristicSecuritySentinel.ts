@@ -2,6 +2,8 @@ import { ThreatVector } from '../../domain/entities/ThreatVector.js';
 import type { ISecuritySentinel, SecurityScanOptions } from '../../domain/ports/ISecuritySentinel.js';
 import type { ThreatAction, ThreatCategory, RiskLevel } from '../../domain/types.js';
 
+const ZERO_WIDTH_OR_CONTROL_REGEX = /[\u200B-\u200D\uFEFF\u00AD]/g;
+
 export class EdgeHeuristicSecuritySentinel implements ISecuritySentinel {
   private recentThreats: ThreatVector[] = [];
 
@@ -51,6 +53,19 @@ export class EdgeHeuristicSecuritySentinel implements ISecuritySentinel {
   }
 
   /**
+   * Normalizes NFKC compatibility characters, strips invisible zero-width joiners/spaces,
+   * and collapses repeated whitespace so obfuscated signatures are still detected.
+   */
+  public normalizeForSignatureScan(input: string): string {
+    return input
+      .normalize('NFKC')
+      .replace(ZERO_WIDTH_OR_CONTROL_REGEX, '')
+      .replace(/\s+/g, ' ')
+      .trim()
+      .toLowerCase();
+  }
+
+  /**
    * Calculates Shannon Entropy of input string:
    * H(X) = - sum( P(x) * log2(P(x)) )
    */
@@ -70,8 +85,9 @@ export class EdgeHeuristicSecuritySentinel implements ISecuritySentinel {
   }
 
   public async analyzePayload(payload: string, options?: SecurityScanOptions): Promise<ThreatVector> {
-    const text = payload.toLowerCase();
-    const entropy = this.calculateEntropy(payload);
+    const rawPayload = payload ?? '';
+    const text = this.normalizeForSignatureScan(rawPayload);
+    const entropy = this.calculateEntropy(rawPayload);
     const matchedPatterns: string[] = [];
 
     const injectionSignatures = [
@@ -116,10 +132,14 @@ export class EdgeHeuristicSecuritySentinel implements ISecuritySentinel {
       actionTaken = 'SANITIZE';
     }
 
-    const vectorId = `tv-${Date.now()}-${Math.random().toString(36).substring(2, 6)}`;
+    const idSuffix =
+      typeof globalThis.crypto?.randomUUID === 'function'
+        ? globalThis.crypto.randomUUID().slice(0, 8)
+        : Math.random().toString(36).substring(2, 10);
+    const vectorId = `tv-${Date.now()}-${idSuffix}`;
     const sourceIp = options?.sourceIp ?? '127.0.0.1';
-    const sourceIpHash = `hash-${sourceIp.split('.').join('')}`;
-    const payloadFingerprint = `sha256:${Math.abs(this.simpleHash(payload)).toString(16).padStart(16, '0')}`;
+    const sourceIpHash = `hash-${Math.abs(this.simpleHash(sourceIp)).toString(16).padStart(8, '0')}`;
+    const payloadFingerprint = `sha256:${Math.abs(this.simpleHash(rawPayload)).toString(16).padStart(16, '0')}`;
 
     const threat = new ThreatVector({
       id: vectorId,
@@ -143,6 +163,7 @@ export class EdgeHeuristicSecuritySentinel implements ISecuritySentinel {
   }
 
   public async getRecentThreats(limit = 10): Promise<ThreatVector[]> {
+    if (limit <= 0) return [];
     return this.recentThreats.slice(0, limit);
   }
 

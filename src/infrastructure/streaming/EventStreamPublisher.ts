@@ -23,9 +23,14 @@ export class EventStreamPublisher implements IEventStreamPublisher {
   }
 
   public publish(event: Omit<AgentEventMessage, 'id' | 'timestamp'>): AgentEventMessage {
+    const idSuffix =
+      typeof globalThis.crypto?.randomUUID === 'function'
+        ? globalThis.crypto.randomUUID().slice(0, 8)
+        : Math.random().toString(36).substring(2, 10);
+
     const fullEvent: AgentEventMessage = {
       ...event,
-      id: `evt-${Date.now()}-${Math.random().toString(36).substring(2, 6)}`,
+      id: `evt-${Date.now()}-${idSuffix}`,
       timestamp: new Date().toISOString()
     };
 
@@ -52,7 +57,30 @@ export class EventStreamPublisher implements IEventStreamPublisher {
     };
   }
 
+  /**
+   * Subscribes a listener and immediately replays up to `replayLimit` recent events
+   * in chronological order (oldest to newest) before streaming live events.
+   */
+  public subscribeWithReplay(listener: (event: AgentEventMessage) => void, replayLimit = 5): () => void {
+    if (replayLimit > 0) {
+      const replayBatch = this.history.slice(0, replayLimit).reverse();
+      for (const evt of replayBatch) {
+        try {
+          listener(evt);
+        } catch (err) {
+          console.error('Error replaying SSE event to subscriber:', err);
+        }
+      }
+    }
+    return this.subscribe(listener);
+  }
+
   public getRecentEvents(limit = 20): AgentEventMessage[] {
+    if (limit <= 0) return [];
     return this.history.slice(0, limit);
+  }
+
+  public getSubscriberCount(): number {
+    return this.listeners.size;
   }
 }
