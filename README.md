@@ -4,7 +4,7 @@
 [![Server Islands](https://img.shields.io/badge/Server_Islands-server%3Adefer-FF5D01?style=for-the-badge&logo=cloudflare&logoColor=white)](https://docs.astro.build/en/guides/server-islands/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.6+_(Strict)-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org)
 [![Vitest](https://img.shields.io/badge/Vitest-19_Passing-729B1B?style=for-the-badge&logo=vitest&logoColor=white)](https://vitest.dev)
-[![CI Status](https://img.shields.io/badge/CI-Passing-2ea44f?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/davhernandezgo/astro5-server-islands-edge-agents/actions)
+[![CI](https://github.com/davhernandezgo/astro5-server-islands-edge-agents/actions/workflows/ci.yml/badge.svg)](https://github.com/davhernandezgo/astro5-server-islands-edge-agents/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](https://opensource.org/licenses/MIT)
 [![Edge Ready](https://img.shields.io/badge/Edge_Ready-Cloudflare_%2F_Node-00ADD8?style=for-the-badge&logo=cloudflareworkers&logoColor=white)](https://workers.cloudflare.com)
 
